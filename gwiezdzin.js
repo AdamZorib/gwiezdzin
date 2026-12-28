@@ -63,7 +63,7 @@ if(resume){
  const size=$('.adjust');
  function setSize(large){
   document.body.classList.toggle('larger',large);size.textContent=large?'A−':'A+';
-  size.setAttribute('aria-pressed',String(large));size.setAttribute('aria-label',large?'Przywróć rozmiar tekstu':'Powiększ tekst');
+  size.setAttribute('aria-pressed',String(large));size.setAttribute('aria-label',large?'A−, przywróć rozmiar tekstu':'A+, powiększ tekst');
  }
  setSize(read(key+'-size')==='duzy');
  size.onclick=()=>{
@@ -74,6 +74,7 @@ if(resume){
   save(key+'-size',document.body.classList.contains('larger')?'duzy':'zwykly');
  };
  const last=chapters.find(x=>x.id===read(key));
+ const audio=document.createElement('p');audio.className='duration';audio.textContent='Ta opowieść nie ma jeszcze nagrania.';$('.duration')?.after(audio);
  if(last){resume.href='#'+last.id;resume.textContent='Wznów od rozdz. '+last.querySelector('.eyebrow').textContent.slice(0,2);resume.hidden=false;}
 }
 let pending=false, previous='';
@@ -83,7 +84,15 @@ function update(){
  progress.style.width=Math.max(0,Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+'%';
  if(!chapters.length)return;
  const active=chapters.find(c=>{const r=c.getBoundingClientRect();return r.top<innerHeight*.45&&r.bottom>innerHeight*.45;});
- if(active&&previous!==active.id){save(key,active.id);previous=active.id;}
+ if(active&&previous!==active.id){
+  save(key,active.id);previous=active.id;
+  // Wspólny spis ostatnio czytanych opowieści dla strony głównej portalu.
+  if(resume)try{
+   const k='ziemia-czarne.lektura.1',o=JSON.parse(localStorage.getItem(k)||'{}')||{};
+   o['gwiezdzin']={id:active.id,t:active.querySelector('h2')?.textContent.trim()||'',n:'Gwieździn',d:Date.now()};
+   localStorage.setItem(k,JSON.stringify(o));
+  }catch{}
+ }
 }
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});
 update();

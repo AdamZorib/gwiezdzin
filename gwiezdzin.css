@@ -186,3 +186,4 @@ dialog button:disabled{opacity:.42;cursor:default}
 @media(max-width:760px){.chronicle h1{font-size:clamp(51px,16vw,93px)}.book h1{font-size:clamp(41px,11vw,61px)}.map>a{min-height:330px}.cal>div{grid-template-columns:100px 1fr}.gene p+p{margin-top:12px}.table th,.table td{padding:10px 4px;vertical-align:top}.map>div{padding-inline:6%}.map{padding:0}.gallery figure{overflow-wrap:anywhere}}
 @media(max-width:380px){.bar .brand{font-size:19px}.bar nav{gap:7px}.bar .brand img{width:21px}.bar .wrap{width:96%}.book .bar nav a:nth-child(2){display:none}}
 @media print{.map>a{min-height:0}.map img{position:static;height:auto}.map{display:block}.map>a:after{display:none}.prose section,.block,.era{padding:20px 0}.part{break-after:avoid}.gallery figure{break-inside:avoid}ol li{break-inside:avoid}}
+/* 28 XII 2026: wąskie ekrany */main{overflow-wrap:break-word}@media(max-width:480px){.gallery>*,.cal>div>*{min-width:0}td,th{overflow-wrap:anywhere;hyphens:auto}}
